@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% for post in posts %}
+<div class="card mb-4 shadow">
+    
+    {% if post.image %}
+    <img src="{{ post.image.url }}" class="card-img-top">
+    {% endif %}
+
+    <div class="card-body">
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.content }}</p>
+
+        ❤️ <span id="like-{{ post.id }}">{{ post.total_likes }}</span>
+
+        <button onclick="likePost({{ post.id }})" class="btn btn-outline-danger btn-sm">Like</button>
+
+        {% if request.user == post.author %}
+        <a href="/edit/{{ post.id }}/" class="btn btn-warning btn-sm">Edit</a>
+        <a href="/delete/{{ post.id }}/" class="btn btn-danger btn-sm">Delete</a>
+        {% endif %}
+
+        <hr>
+
+        {% for comment in post.comments.all %}
+        <p><b>{{ comment.user }}</b>: {{ comment.text }}</p>
+        {% endfor %}
+
+        <form method="POST" action="/comment/{{ post.id }}/">
+            {% csrf_token %}
+            <input class="form-control" name="text" placeholder="Comment...">
+        </form>
+
+    </div>
+</div>
+{% endfor %}
+
+<script>
+function likePost(id){
+    fetch(`/like/${id}/`)
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById(`like-${id}`).innerText = data.count;
+    });
+}
+</script>
+
+{% endblock %}

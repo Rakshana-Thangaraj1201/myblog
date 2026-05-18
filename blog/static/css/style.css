@@ -1,0 +1,17 @@
+body{
+    font-family: Arial;
+}
+
+.card{
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: scale(1.02);
+}
+
+img{
+    height: 400px;
+    object-fit: cover;
+}
